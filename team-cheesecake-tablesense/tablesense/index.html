@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TableSense AI | Team Cheesecake</title>
+<style>
+:root{--bg:#f3ece0;--panel:#fbf7ef;--panel2:#f1e8d8;--line:#e2d5bf;--text:#2d2620;--mute:#7d705f;
+  --green:#3f8f5a;--red:#c4493d;--amber:#d38a1f;--accent:#8a5a2b;--violet:#7b5ea7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+svg text{font-family:inherit}
+code{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px;word-break:break-all}
+
+.top{display:flex;align-items:center;gap:18px;padding:14px 28px;border-bottom:1px solid var(--line)}
+.brand{font-size:18px;font-weight:700;letter-spacing:.2px;line-height:1.15}.brand span{color:var(--green)}
+.brand .by{display:block;font-size:11px;font-weight:500;color:var(--mute);letter-spacing:.4px;margin-top:2px}
+.badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;background:#efe0c6;color:var(--accent);border:1px solid #dcc7a3}
+.badge.live{background:#e1f0e5;color:#2f7a4a;border-color:#b9d9c3}
+.tabs{display:flex;gap:4px;margin-left:8px}
+.tab{background:none;border:0;color:var(--mute);padding:7px 14px;border-radius:9px;font-weight:500}
+.tab:hover{color:var(--text)}.tab.on{background:var(--panel2);color:var(--text)}
+.spacer{flex:1}
+.clock{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.foot{text-align:center;color:var(--mute);font-size:12px;padding:6px 0 28px}
+
+.wrap{max-width:1360px;margin:0 auto;padding:22px 28px 20px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(90,70,40,.07)}
+.kpi b{display:block;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi span{color:var(--mute);font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+@media(max-width:1020px){.grid,.two{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}.wrap{padding:16px}.top{padding:12px 16px;flex-wrap:wrap}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(90,70,40,.07)}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;min-height:30px}
+.card-h h2{font-size:14px;font-weight:600;margin:0}
+.card-h .sub{color:var(--mute);font-size:12px;font-weight:400;margin-left:8px}
+.count{font-size:12px;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+.sec{padding:12px 0;border-top:1px solid #e9dec9}
+.sec:first-of-type{border-top:0;padding-top:0}
+.sec>b{display:block;margin-bottom:6px}
+.sec>b small{color:var(--mute);font-weight:400}
+
+.tools,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mt{margin-top:12px}
+.seg{display:inline-flex;background:#e8dcc4;border-radius:9px;padding:2px}
+.seg button{border:0;background:none;color:var(--mute);padding:5px 12px;border-radius:7px;font-size:12px}
+.seg button.on{background:#fffaf1;color:var(--text);box-shadow:0 1px 2px rgba(90,70,40,.18)}
+.pill{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:4px 11px;font-size:12px;color:var(--mute)}
+.pill:hover{border-color:#c4b08c;color:var(--text)}
+.pill.on{color:var(--text);border-color:#b99a68;background:#ecdcc0}
+.btn{background:#ecdcc0;border:1px solid #cdb489;border-radius:8px;padding:4px 10px;font-size:12px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);padding:9px 16px;font-size:13px;font-weight:600}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08)}
+input[type=text],input[type=number],input[type=datetime-local],select{background:#fffaf1;border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-width:0}
+input[type=text]{flex:1;min-width:200px}
+input[type=number]{width:70px}
+label.lbl{font-size:12px;color:var(--mute);display:flex;gap:8px;align-items:center}
+
+.drop{border:2px dashed #cdb489;border-radius:14px;padding:70px 20px;text-align:center;color:var(--mute);cursor:pointer;background:var(--panel2)}
+.drop:hover,.drop.over{border-color:var(--accent);color:var(--text)}
+.drop b{display:block;font-size:16px;color:var(--text);margin-bottom:4px}
+.srcbox{background:var(--panel2);border-radius:12px;padding:22px}
+#vcanvas{width:100%;border-radius:10px;display:block;cursor:crosshair;background:#000;touch-action:none}
+#vcanvas.pick{cursor:copy}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .box{border:1.5px solid;background:none;width:10px;height:11px}
+
+.stp{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.stp .num{width:24px;height:24px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.stp.done .num{background:var(--green);color:#fff;border-color:var(--green)}
+.stp.now .num{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stp small{display:block;color:var(--mute);font-size:12px}
+.trow{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #e9dec9}
+.trow:last-child{border:0}
+.trow .x{margin-left:auto;background:none;border:0;color:var(--mute);font-size:16px;line-height:1}
+.trow .x:hover{color:var(--red)}
+.swatch{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);display:inline-block}
+#vstatus{font-size:12px;color:var(--mute);margin-top:10px;min-height:18px}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.tc{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:10px 12px}
+.tc.free{border-left-color:var(--green)}.tc.seated{border-left-color:var(--red)}.tc.dirty{border-left-color:var(--amber)}
+.tc .th{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.chip{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#fffaf1;border:1px solid var(--line)}
+.tc .big{font-size:26px;font-weight:600;line-height:1.15;margin:2px 0 6px}
+.tc .big small{font-size:12px;font-weight:500;color:var(--mute)}
+.tc .big.sm{font-size:15px;padding:6px 0}
+.tc .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);padding:2px 0}
+.tc .meta b{color:var(--text);font-variant-numeric:tabular-nums}
+.tc .meta b.bad{color:var(--red)}.tc .meta b.okc{color:var(--green)}.tc .meta b.warnc{color:var(--amber)}
+
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--panel2);border-left:3px solid var(--line)}
+.item+.item{margin-top:8px}
+.item.waiter{border-left-color:var(--red)}.item.clean{border-left-color:var(--amber)}.item.q{border-left-color:var(--violet)}
+.item small{display:block;color:var(--mute);font-size:12px}
+.empty{color:var(--mute);font-size:13px;padding:4px 0}
+#log{max-height:220px;overflow:auto;font-size:12px}
+#log div{padding:5px 0;border-bottom:1px solid #e9dec9;display:flex;gap:10px}
+#log div:last-child{border:0}
+#log time{color:var(--mute);font-variant-numeric:tabular-nums;flex:none}
+#log .alert{color:#b3392e}#log .ok{color:#2f7a4a}
+
+table.heat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11px}
+table.heat td,table.heat th{text-align:center;padding:6px 0;border-radius:5px}
+table.heat th{color:var(--mute);font-weight:500}
+table.plain{width:100%;border-collapse:collapse;font-size:13px}
+table.plain th{text-align:left;color:var(--mute);font-weight:500;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.plain td{padding:7px 8px;border-bottom:1px solid #e9dec9;font-variant-numeric:tabular-nums}
+.bar{height:7px;background:#e8dcc4;border-radius:9px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:9px}
+.narr{background:var(--panel2);border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px;min-height:62px;font-size:13.5px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}.pulse{animation:pulse 1.1s infinite}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Table<span>Sense</span> AI<small class="by">by Team Cheesecake</small></div>
+  <span class="badge" id="mode">Not connected</span>
+  <label class="lbl" title="What kind of place is this camera watching?">Venue <select id="venue"></select></label>
+  <nav class="tabs">
+    <button class="tab on" data-v="camera">Live camera</button>
+    <button class="tab" data-v="file">Uploaded video</button>
+    <button class="tab" data-v="analytics">Analytics</button>
+    <button class="tab" data-v="demo">Demo</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="clock" id="clock">--:--:--</div>
+</header>
+
+<div class="wrap">
+  <section id="view-monitor">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="stack">
+        <div class="card">
+          <div class="card-h"><h2 id="vtitle">Live camera</h2><div class="tools" id="srcbar"></div></div>
+
+          <div id="empty-camera" class="srcbox">
+            <div class="seg" id="camkind"><button data-k="device" class="on">This computer's camera</button><button data-k="ip">IP / CCTV camera</button></div>
+            <div id="cam-device">
+              <div class="row mt"><select id="camsel"><option value="">Default camera</option></select><button class="btn primary" id="camgo">Connect camera</button></div>
+              <div class="note">Works with a laptop webcam, a USB camera, or a phone used as a webcam (DroidCam, Iriun, Camo). Your browser will ask for permission.</div>
+            </div>
+            <div id="cam-ip" hidden>
+              <div class="row mt"><input type="text" id="ipurl" placeholder="http://192.168.1.20:8080/video" spellcheck="false"><button class="btn primary" id="ipgo">Connect</button></div>
+              <div class="note">Paste your camera's video address (MJPEG). Have an RTSP CCTV camera (rtsp://...)? Run this once on any computer on the same network, then paste <code>http://localhost:8090/video</code> above:</div>
+              <div class="note"><code>python relay.py rtsp://user:password@camera-ip/stream</code></div>
+            </div>
+          </div>
+
+          <div id="empty-file">
+            <div class="drop" id="vdrop"><b>Drop your CCTV footage here</b>or click to choose a video file (mp4, webm, mov)</div>
+            <div class="row mt"><label class="lbl">Footage start time <input type="datetime-local" id="t0"></label></div>
+            <div class="note">Used for the clock and the busy-hours charts. If you do not know it, leave it as it is.</div>
+            <div class="sec" style="margin-top:14px">
+              <b>Your presentation video</b>
+              <div id="demoState" class="note" style="margin-top:0"></div>
+              <div class="row mt"><button class="btn primary" id="demoPlay" disabled>Play saved video</button><button class="pill" id="demoPick">Save a video for presenting</button><button class="pill" id="demoDel" hidden>Remove saved video</button></div>
+              <input type="file" id="demoFile" accept="video/*" hidden>
+              <div class="note">Saved only in this browser. After you have drawn the tables once, Play saved video loads it, restores the tables and starts the AI.</div>
+              <div class="row mt"><button class="pill" id="demoShort">Short alerts (30 seconds)</button><button class="pill" id="demoNormal">Normal alert times</button></div>
+              <div class="note" id="demoRules"></div>
+            </div>
+          </div>
+          <input type="file" id="vfile" accept="video/*" hidden>
+
+          <div id="stage" hidden>
+            <canvas id="vcanvas"></canvas>
+            <div class="legend" id="vhint"></div>
+          </div>
+        </div>
+
+        <div class="card"><div class="card-h"><h2><span id="h_cards">Tables right now</span> <span class="sub" id="h_cards_sub"></span></h2></div><div class="tgrid" id="tcards"></div></div>
+
+        <div class="card">
+          <div class="card-h"><h2>Floor map</h2></div>
+          <svg id="floor" viewBox="0 0 760 380" width="100%"></svg>
+          <div class="legend" id="legend"></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card" id="democtl" hidden>
+          <div class="card-h"><h2>2D demo</h2><span class="badge">Animated sample</span></div>
+          <div class="note" style="margin-top:0">This is an animated 2D cafe, not a real camera. The AI view, timers, alerts and analytics on this page come from the same engine that runs on a real camera or video. Waiting times are shortened (waiter alert after 12 seconds) so the whole story fits in about a minute and a half.</div>
+          <div class="sec"><b>What is happening</b><div class="narr" id="demoNarr"></div>
+            <div class="bar"><i id="demoBar"></i></div><div class="note" id="demoTime" style="margin-top:0"></div></div>
+          <div class="row"><button class="btn primary" id="dPlay">Pause</button><button class="pill" id="dRestart">Restart</button></div>
+          <div class="note">Tip: change the Venue menu at the top while it plays to see tables, guests and waiters become bays, patients and nurses.</div>
+        </div>
+        <div class="card" id="setup">
+          <div class="card-h"><h2>Setup</h2></div>
+          <div class="sec"><div id="vsteps"></div></div>
+          <div class="sec">
+            <div class="row" style="justify-content:space-between"><b style="margin:0" id="h_tables">Tables</b><button class="pill" id="vclear">Clear all</button></div>
+            <div id="vtables"></div>
+          </div>
+          <div class="sec">
+            <b><span id="h_wait">Waiting area</span> <small>optional</small></b>
+            <div class="row"><button class="pill" id="vwait">Draw waiting area</button><button class="pill" id="vnowait" hidden>Remove</button></div>
+            <div class="note" id="n_wait"></div>
+          </div>
+          <div class="sec">
+            <b>Staff uniform <small>optional</small></b>
+            <div class="row"><button class="pill" id="vpickcol"><span id="t_pick">Pick colour from a waiter</span></button><span class="swatch" id="vswatch" hidden></span><button class="pill" id="vnocol" hidden>Remove</button></div>
+            <div class="note" id="n_uni"></div>
+          </div>
+          <div class="sec">
+            <b>Alert rules</b>
+            <div class="row"><label class="lbl"><span id="l_waiter">No waiter after</span> <input type="number" id="r_waiter" min="0.25" step="0.25"> min</label></div>
+            <div class="row" style="margin-top:8px" id="row_clean"><label class="lbl"><span id="l_clean">Table not cleaned after</span> <input type="number" id="r_clean" min="0.25" step="0.25"> min</label></div>
+          </div>
+          <div class="row"><button class="btn primary" id="vstart" disabled>Start AI</button><button class="pill" id="vrestart" hidden>Restart</button></div>
+          <div id="vstatus"></div>
+        </div>
+        <div class="card"><div class="card-h"><h2>Staff alerts</h2><span class="count" id="acount"></span></div><div id="alerts"></div></div>
+        <div class="card"><div class="card-h"><h2 id="h_queue">Waiting area</h2><span class="count" id="qcount"></span></div><div id="queue"></div></div>
+        <div class="card"><div class="card-h"><h2>Activity</h2></div><div id="log"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-analytics" hidden>
+    <div class="kpis" id="kpis2"></div>
+    <div class="stack">
+      <div class="two">
+        <div class="card"><div class="card-h"><h2><span id="h_perhour">Guests seated per hour</span> <span class="sub">this session</span></h2></div><div id="chart"></div></div>
+        <div class="card"><div class="card-h"><h2>Staffing plan <span class="sub">busiest hours saved so far</span></h2></div><div id="staff"></div>
+          <div class="note"><span id="n_ratio"></span></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Footfall by weekday and hour <span class="sub" id="heatsub"></span></h2>
+          <div class="tools"><button class="pill" id="sample">Load sample week</button><button class="pill" id="cleardata">Clear saved data</button></div></div>
+        <div id="heat"></div>
+      </div>
+      <div class="card"><div class="card-h"><h2><span id="h_sessions">Table sessions</span> <span class="sub">this session</span></h2></div><div id="sessions"></div></div>
+    </div>
+  </section>
+</div>
+<footer class="foot">TableSense AI &middot; built by <b>Team Cheesecake</b></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const pad=n=>String(Math.floor(n)).padStart(2,'0');
+const mmss=s=>{s=Math.max(0,Math.floor(s));return pad(s/60)+':'+pad(s%60)};
+const hhmm=n=>{const d=new Date(n*1000);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const hhmmss=n=>{const d=new Date(n*1000);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
+const g=(h,m,s)=>Math.exp(-((h-m)**2)/(2*s*s));
+const tag=t=>P.pre+t.id;
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const COL={free:'#3f8f5a',seated:'#c4493d',dirty:'#d38a1f'};
+const STAFF_COL='#7b5ea7',GUEST_COL='#6b4a2b';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+             set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+             del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* Venue profiles: the engine only knows zones, people and timers. A profile renames them for each sector. */
+const PROFILES={
+ cafe:{id:'cafe',name:'Cafe / Restaurant',zone:'Table',zones:'tables',pre:'T',cust:'guest',custs:'guests',staff:'waiter',staffs:'waiters',
+   unit:'seat',seatVerb:'seated',occL:'Seated',busyAdj:'seated',cleaning:true,waitDef:5,cleanDef:3,
+   area:'Waiting area',areaWho:'guests',ratio:15,turn:'Table turns',inUse:'Seated tables',attendNeed:'Waiting for a waiter',
+   attendSub:'Guests are waiting to order',cleanSub:'Blocks the next seating',idle:'Ready for guests',leftSub:'Guests have left',
+   dwellL:'Time at table',sat:'Sat down at'},
+ hospital:{id:'hospital',name:'Hospital / Clinic',zone:'Bay',zones:'bays',pre:'B',cust:'patient',custs:'patients',staff:'nurse',staffs:'nurses',
+   unit:'bed',seatVerb:'in bay',occL:'Occupied',busyAdj:'occupied',cleaning:true,waitDef:10,cleanDef:15,
+   area:'Waiting hall',areaWho:'patients',ratio:8,turn:'Bay turns',inUse:'Occupied bays',attendNeed:'Waiting for a nurse',
+   attendSub:'Patient is waiting for staff attention',cleanSub:'Bay must be turned over before the next patient',idle:'Ready for a patient',leftSub:'Patient has left',
+   dwellL:'Time in bay',sat:'Arrived at'},
+ education:{id:'education',name:'School / College / Library',zone:'Desk',zones:'desks',pre:'D',cust:'student',custs:'students',staff:'staff member',staffs:'staff',
+   unit:'seat',seatVerb:'at desk',occL:'In use',busyAdj:'in use',cleaning:false,waitDef:5,cleanDef:3,
+   area:'Queue area',areaWho:'students',ratio:30,turn:'Desk turns',inUse:'Desks in use',attendNeed:'Waiting for staff',
+   attendSub:'Student is waiting for help',cleanSub:'',idle:'Free',leftSub:'Student has left',
+   dwellL:'Time at desk',sat:'Arrived at'},
+ shop:{id:'shop',name:'Shop / Bank / Office',zone:'Counter',zones:'counters',pre:'C',cust:'customer',custs:'customers',staff:'cashier',staffs:'cashiers',
+   unit:'spot',seatVerb:'at counter',occL:'Busy',busyAdj:'busy',cleaning:false,waitDef:3,cleanDef:3,
+   area:'Queue area',areaWho:'customers',ratio:12,turn:'Counter turns',inUse:'Busy counters',attendNeed:'Waiting to be served',
+   attendSub:'Customer is waiting to be served',cleanSub:'',idle:'Free',leftSub:'Customer has left',
+   dwellL:'Time at counter',sat:'Arrived at'},
+ other:{id:'other',name:'Other (generic)',zone:'Zone',zones:'zones',pre:'Z',cust:'person',custs:'people',staff:'staff member',staffs:'staff',
+   unit:'spot',seatVerb:'in zone',occL:'Occupied',busyAdj:'occupied',cleaning:false,waitDef:5,cleanDef:3,
+   area:'Queue area',areaWho:'people',ratio:15,turn:'Zone turns',inUse:'Occupied zones',attendNeed:'Waiting for staff',
+   attendSub:'Someone is waiting for attention',cleanSub:'',idle:'Free',leftSub:'Everyone has left',
+   dwellL:'Time in zone',sat:'Arrived at'}
+};
+let P=PROFILES[store.get('ts-venue','cafe')]||PROFILES.cafe;
+let ALLR=store.get('ts-rules2',{});
+const rulesFor=p=>Object.assign({waiter:p.waitDef,clean:p.cleanDef},ALLR[p.id]||{});
+let RULES=rulesFor(P);
+const waiterAlert=()=>V.kind==='demo'?DEMO_RULES.waiter:RULES.waiter*60, cleanAlert=()=>V.kind==='demo'?DEMO_RULES.clean:RULES.clean*60;
+const ruleTxt=k=>V.kind==='demo'?DEMO_RULES[k]+' s':fmtMin(RULES[k])+' min';
+const fmtMin=m=>Number.isInteger(m)?m:+m.toFixed(2);
+
+let boxes=true;
+function emptyWorld(){
+  return {now:Date.now()/1000,tables:[],waiting:{n:0,longest:0},log:[],seen:new Set(),acks:new Set(),sessions:[],
+          stats:{turns:0,resp:[],dine:[],waits:[],arr:{}}};
+}
+let W=emptyWorld();
+const hr=()=>new Date(W.now*1000).getHours();
+function log(msg,kind='info'){W.log.unshift({t:W.now,msg,kind});if(W.log.length>80)W.log.pop()}
+function recordEvent(t,n){const ev=store.get('ts-events',[]);ev.push([Math.round(t),n]);
+  if(ev.length>6000)ev.splice(0,ev.length-6000);store.set('ts-events',ev)}
+
+function computeAlerts(){
+  const a=[];
+  for(const t of W.tables){
+    if(t.state==='seated'&&t.waiterAt==null&&W.now-t.seatedAt>=waiterAlert())
+      a.push({type:'waiter',t,age:W.now-t.seatedAt,key:'w'+t.id+'-'+t.seatedAt});
+    if(t.state==='dirty'&&W.now-t.dirtyAt>=cleanAlert())
+      a.push({type:'clean',t,age:W.now-t.dirtyAt,key:'c'+t.id+'-'+t.dirtyAt});
+  }
+  for(const x of a)if(!W.seen.has(x.key)){
+    W.seen.add(x.key);
+    log(x.type==='waiter'?`Alert ${tag(x.t)}: no ${P.staff} after ${ruleTxt('waiter')}`:`Alert ${tag(x.t)}: not cleaned after ${ruleTxt('clean')}`,'alert');
+  }
+  return a.sort((p,q)=>q.age-p.age);
+}
+function notify(key){
+  const a=computeAlerts().find(x=>x.key===key);if(!a)return;
+  W.acks.add(key);log(`Staff notified about ${tag(a.t)}`,'ok');
+}
+function etaFree(t){
+  if(t.state==='free')return 0;
+  const avg=W.stats.dine.length?W.stats.dine.reduce((a,b)=>a+b,0)/W.stats.dine.length:3300;
+  if(t.state==='dirty')return Math.max(60,cleanAlert()-(W.now-t.dirtyAt));
+  return Math.max(120,avg-(W.now-t.seatedAt))+cleanAlert();
+}
+
+/* ===== AI engine. Waiters (staff) are never counted as guests. ===== */
+const VT={SEAT:8,LEAVE:30,WAITER:4,CLEAN_P:10,CLEAN_A:5,SAT_NOCLEAN:150,JOIN:30,LATE:300,SMOOTH:1.5,GRACE:2,QUEUE:10};
+const newE=()=>({roster:new Set(),staffIds:new Set(),rosterUntil:0,dwell:{},hist:[],ringSince:null,
+  absentSince:null,cleanStart:null,cleanLast:null,peak:0});
+
+function toSeated(t,since,guests,now){
+  const e=t._e;t.state='seated';t.seatedAt=since;t.waiterAt=null;
+  e.roster=new Set(guests.map(p=>p.id));e.rosterUntil=now+VT.JOIN;e.ringSince=e.absentSince=null;e.hist=[];e.peak=guests.length;
+  const n=guests.length,h=hr();
+  W.stats.arr[h]=(W.stats.arr[h]||0)+n;if(V.kind!=='demo')recordEvent(now,n);
+  log(`${tag(t)}: ${n} ${n>1?P.custs:P.cust} ${P.seatVerb}`,'info');
+}
+function vUpdate(t,persons,now){
+  const z=t._z,e=t._e;
+  const inR=(p,k)=>{const cx=z.x+z.w/2,cy=z.y+z.h/2,w=z.w*k,h=z.h*k;
+    return p.fx>=cx-w/2&&p.fx<=cx+w/2&&p.fy>=cy-h/2&&p.fy<=cy+h/2};
+  const inside=persons.filter(p=>inR(p,1)),ids=new Set(inside.map(p=>p.id));
+  const ring=persons.filter(p=>!ids.has(p.id)&&inR(p,1.7));
+  for(const p of inside){const d=e.dwell[p.id]||(e.dwell[p.id]=[now,now]);d[1]=now}
+  for(const k of Object.keys(e.dwell))if(now-e.dwell[k][1]>VT.GRACE)delete e.dwell[k];
+  const dwell=p=>now-e.dwell[p.id][0];
+  let guests=[],staff=[];
+
+  if(t.state==='free'){
+    const cands=inside.filter(p=>!p.uniform);staff=inside.filter(p=>p.uniform);
+    if(cands.some(p=>dwell(p)>=VT.SEAT)){toSeated(t,now-Math.max(...cands.map(dwell)),cands,now);guests=cands}
+  }else if(t.state==='seated'){
+    for(const p of inside){
+      if(e.roster.has(p.id))guests.push(p);
+      else if(p.uniform)staff.push(p);
+      else if(now<=e.rosterUntil||dwell(p)>=VT.LATE){e.roster.add(p.id);guests.push(p)}
+      else staff.push(p);
+    }
+    for(const p of ring)if(!e.roster.has(p.id))staff.push(p);
+  }else staff=inside;
+
+  e.hist.push([now,guests.length]);
+  e.hist=e.hist.filter(h=>now-h[0]<=VT.SMOOTH);
+  const n=Math.max(...e.hist.map(h=>h[1]));
+  t.party=t.state==='seated'?n:0;
+  t.staff=staff.length;
+  e.staffIds=new Set(staff.map(p=>p.id));
+  if(t.state==='seated')e.peak=Math.max(e.peak,n);
+
+  if(t.state==='seated'){
+    if(n===0){
+      if(e.absentSince==null)e.absentSince=now;
+      if(now-e.absentSince>=VT.LEAVE){
+        const dur=e.absentSince-t.seatedAt;
+        W.stats.turns++;W.stats.dine.push(dur);
+        W.sessions.unshift({id:t.id,n:e.peak,seatedAt:t.seatedAt,resp:t.waiterAt!=null?t.waiterAt-t.seatedAt:null,dur});
+        if(P.cleaning){
+          t.state='dirty';t.dirtyAt=e.absentSince;e.roster.clear();e.cleanStart=e.cleanLast=null;e.dwell={};
+          log(`${cap(P.custs)} left ${tag(t)} after ${mmss(dur)}, needs cleaning`,'info');
+        }else{
+          t.state='free';t.seatedAt=t.waiterAt=t.dirtyAt=null;e.roster.clear();e.dwell={};e.hist=[];
+          log(`${cap(P.custs)} left ${tag(t)} after ${mmss(dur)}`,'info');
+        }
+      }
+    }else e.absentSince=null;
+    if(t.state==='seated'&&t.waiterAt==null){
+      if(staff.length){
+        if(e.ringSince==null)e.ringSince=now;
+        if(now-e.ringSince>=VT.WAITER){t.waiterAt=now;W.stats.resp.push(now-t.seatedAt);
+          log(`${cap(P.staff)} reached ${tag(t)} after ${mmss(now-t.seatedAt)}`,'ok')}
+      }else e.ringSince=null;
+    }
+  }else if(t.state==='dirty'){
+    if(inside.length){
+      if(e.cleanStart==null)e.cleanStart=now;
+      e.cleanLast=now;
+      const sitters=inside.filter(p=>!p.uniform&&dwell(p)>=VT.SAT_NOCLEAN);
+      if(sitters.length){toSeated(t,e.cleanStart,sitters,now);e.cleanStart=e.cleanLast=null}
+    }else if(e.cleanStart!=null&&now-e.cleanLast>=VT.CLEAN_A){
+      if(e.cleanLast-e.cleanStart>=VT.CLEAN_P){
+        t.state='free';t.seatedAt=t.waiterAt=t.dirtyAt=null;e.dwell={};log(`${tag(t)} cleaned and ready`,'ok')}
+      e.cleanStart=e.cleanLast=null;
+    }
+  }
+}
+function updateWaiting(persons,now){
+  const z=V.wait;
+  if(!z){W.waiting={n:0,longest:0};return}
+  for(const p of persons)
+    if(!p.uniform&&p.fx>=z.x&&p.fx<=z.x+z.w&&p.fy>=z.y&&p.fy<=z.y+z.h){
+      const d=V.wdwell[p.id]||(V.wdwell[p.id]=[now,now]);d[1]=now}
+  let n=0,longest=0;
+  for(const k of Object.keys(V.wdwell)){
+    const d=V.wdwell[k];
+    if(now-d[1]>VT.GRACE){if(d[1]-d[0]>=VT.QUEUE)W.stats.waits.push(d[1]-d[0]);delete V.wdwell[k];continue}
+    if(now-d[0]>=VT.QUEUE){n++;longest=Math.max(longest,now-d[0])}
+  }
+  W.waiting={n,longest};
+}
+
+/* ===== Sources: browser camera, IP/CCTV stream, uploaded video ===== */
+const V={kind:'camera',demo:null,sub:'device',el:null,key:null,file:null,url:null,stream:null,
+  video:document.createElement('video'),img:new Image(),
+  zones:[],wait:null,uniform:null,tool:'draw',drag:null,model:null,on:false,t0:Date.now()/1000,
+  tracks:[],nextId:1,persons:[],wdwell:{}};
+const vcan=$('#vcanvas'),vctx=vcan.getContext('2d');
+const off=document.createElement('canvas'),octx=off.getContext('2d',{willReadFrequently:true});
+V.video.muted=true;V.video.playsInline=true;V.video.preload='auto';
+let detTimer=null,ipTimer=null;
+const setStatus=t=>{$('#vstatus').textContent=t};
+const isFile=()=>V.kind==='file';
+const clockNow=()=>V.kind==='demo'&&V.demo?V.demo.t0+V.demo.T:(isFile()&&V.el===V.video?V.t0+V.video.currentTime:Date.now()/1000);
+const srcW=()=>V.el===V.video?V.video.videoWidth:V.img.naturalWidth;
+const srcH=()=>V.el===V.video?V.video.videoHeight:V.img.naturalHeight;
+const srcReady=()=>V.el&&srcW()>0&&(V.el!==V.video||V.video.readyState>=2);
+
+function stopAll(){
+  if(V.demo){Object.assign(VT,VT_REAL);V.demo=null}
+  V.on=false;clearTimeout(detTimer);clearInterval(ipTimer);
+  V.video.onloadeddata=V.video.onerror=V.video.onplay=V.video.onpause=V.video.onended=null;
+  V.video.pause();
+  if(V.stream){V.stream.getTracks().forEach(t=>t.stop());V.stream=null}
+  V.video.srcObject=null;V.video.removeAttribute('src');V.video.load();
+  V.img.onerror=null;V.img.removeAttribute('src');
+  if(V.url){URL.revokeObjectURL(V.url);V.url=null}
+  V.el=null;V.key=null;V.file=null;V.zones=[];V.wait=null;V.uniform=null;V.persons=[];V.tracks=[];V.wdwell={};
+  W=emptyWorld();
+  $('#mode').classList.remove('live');
+  renderAll();
+}
+function onSourceReady(){
+  const w=srcW(),h=srcH(),cw=Math.min(w,1280);
+  vcan.width=off.width=cw;vcan.height=off.height=Math.round(h*cw/w);
+  const c=store.get('ts-z:'+V.key,null);
+  V.zones=c&&c.zones||[];V.wait=c&&c.wait||null;V.uniform=c&&c.uniform||null;
+  W=emptyWorld();
+  $('#mode').textContent=isFile()?'Video loaded':'Camera connected';
+  setStatus(V.zones.length?`Your ${P.zones} for this source were restored. Press Start AI.`:`Connected. Now drag a box around each ${P.zone.toLowerCase()} on the video.`);
+  renderAll();
+  if(V.autostart){V.autostart=false;
+    if(V.zones.length)startAI();
+    else setStatus(`Draw a box around each ${P.zone.toLowerCase()}, then press Start AI. Next time Play demo will do it all in one click.`)}
+}
+async function listCameras(current){
+  try{
+    const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+    $('#camsel').innerHTML='<option value="">Default camera</option>'+devs.map((d,i)=>
+      `<option value="${d.deviceId}" ${d.deviceId===current?'selected':''}>${d.label||'Camera '+(i+1)}</option>`).join('');
+  }catch(e){}
+}
+async function connectDevice(){
+  const id=$('#camsel').value;
+  stopAll();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setStatus('This browser cannot open a camera here. Use Chrome or Edge.');return}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({video:id?{deviceId:{exact:id}}:true,audio:false});
+    V.stream=stream;V.video.srcObject=stream;await V.video.play();
+    const tr=stream.getVideoTracks()[0];
+    V.el=V.video;V.sub='device';V.key='cam:'+(tr.label||'default');
+    await listCameras(tr.getSettings().deviceId);
+    onSourceReady();
+  }catch(e){
+    stopAll();
+    setStatus(e.name==='NotAllowedError'?'Camera permission was denied. Allow it in the browser address bar and try again.':'Could not open the camera: '+(e.message||e.name));
+  }
+}
+function connectIP(){
+  const url=$('#ipurl').value.trim();if(!url)return;
+  stopAll();$('#ipurl').value=url;setStatus('Connecting to the camera...');
+  const img=V.img;img.crossOrigin='anonymous';
+  img.onerror=()=>{clearInterval(ipTimer);V.el=null;renderAll();setStatus('Could not open that address. Check it is right. If the camera does not allow websites to read it, run relay.py (see the note above).')};
+  img.src=url;V.sub='ip';V.key='ip:'+url;
+  let tries=0;
+  ipTimer=setInterval(()=>{
+    if(img.naturalWidth>0){clearInterval(ipTimer);V.el=img;onSourceReady()}
+    else if(++tries>75){clearInterval(ipTimer);setStatus('No video arrived from that address after 15 seconds.')}
+  },200);
+}
+function loadFile(file){
+  if(!file)return;
+  if(!/^video\//.test(file.type)&&!/\.(mp4|webm|mov|m4v|mkv|ogv)$/i.test(file.name)){setStatus('That does not look like a video file.');return}
+  const t=new Date($('#t0').value).getTime()/1000,t0=isFinite(t)?t:Date.now()/1000;
+  stopAll();
+  const v=V.video;
+  V.file=file;V.url=URL.createObjectURL(file);V.t0=t0;
+  v.onloadeddata=()=>{V.el=v;V.sub='file';V.key='file:'+file.name+':'+file.size;v.currentTime=0.05;onSourceReady()};
+  v.onerror=()=>setStatus('This browser cannot play that video. Try an .mp4 (H.264) or .webm file.');
+  v.onplay=v.onpause=v.onended=()=>{syncButtons();if(v.ended&&V.on)setStatus('Finished. Everything above is for the whole footage.')};
+  v.src=V.url;v.load();
+}
+function saveCfg(){if(V.key)store.set('ts-z:'+V.key,{zones:V.zones,wait:V.wait,uniform:V.uniform})}
+
+function norm(e){const r=vcan.getBoundingClientRect();
+  return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]}
+vcan.addEventListener('pointerdown',e=>{
+  if(!V.el)return;
+  const [nx,ny]=norm(e);
+  if(V.tool==='pick'){pickColourAt(nx,ny);return}
+  if(V.on)return;
+  vcan.setPointerCapture(e.pointerId);V.drag={x0:nx,y0:ny,x1:nx,y1:ny};
+});
+vcan.addEventListener('pointermove',e=>{if(V.drag){[V.drag.x1,V.drag.y1]=norm(e)}});
+vcan.addEventListener('pointerup',()=>{
+  const d=V.drag;V.drag=null;if(!d)return;
+  const x=Math.min(d.x0,d.x1),y=Math.min(d.y0,d.y1),w=Math.abs(d.x1-d.x0),h=Math.abs(d.y1-d.y0);
+  if(w<0.02||h<0.02)return;
+  if(V.tool==='wait'){V.wait={x,y,w,h};setTool('draw');setStatus(P.area+' saved.')}
+  else{V.zones.push({id:V.zones.length+1,seats:4,x,y,w,h});setStatus(`${P.zone} ${V.zones.length} added. Draw the next one, or press Start AI.`)}
+  saveCfg();renderAll();
+});
+function setTool(t){V.tool=t;$('#vwait').classList.toggle('on',t==='wait');$('#vpickcol').classList.toggle('on',t==='pick');
+  vcan.classList.toggle('pick',t==='pick')}
+function rgb2hsv(r,gr,b){r/=255;gr/=255;b/=255;const mx=Math.max(r,gr,b),mn=Math.min(r,gr,b),d=mx-mn;let h=0;
+  if(d){if(mx===r)h=((gr-b)/d)%6;else if(mx===gr)h=(b-r)/d+2;else h=(r-gr)/d+4;h*=60;if(h<0)h+=360}
+  return [h,mx?d/mx:0,mx]}
+function pickColourAt(nx,ny){
+  octx.drawImage(V.el,0,0,off.width,off.height);
+  const px=Math.round(nx*off.width),py=Math.round(ny*off.height);
+  const d=octx.getImageData(Math.max(0,px-3),Math.max(0,py-3),7,7).data;
+  let r=0,gr=0,b=0;const n=d.length/4;
+  for(let i=0;i<d.length;i+=4){r+=d[i];gr+=d[i+1];b+=d[i+2]}
+  r=Math.round(r/n);gr=Math.round(gr/n);b=Math.round(b/n);
+  const [h,s,v]=rgb2hsv(r,gr,b);
+  V.uniform={hex:'#'+[r,gr,b].map(x=>x.toString(16).padStart(2,'0')).join(''),h,s,v};
+  setTool('draw');saveCfg();renderAll();setStatus(`Staff colour saved. People in this colour will not be counted as ${P.custs}.`);
+}
+function isUniform(d){
+  const U=V.uniform;if(!U)return false;
+  const x0=Math.max(0,Math.floor(d.x+.25*d.w)),x1=Math.min(off.width,Math.ceil(d.x+.75*d.w));
+  const y0=Math.max(0,Math.floor(d.y+.2*d.h)),y1=Math.min(off.height,Math.ceil(d.y+.55*d.h));
+  if(x1-x0<2||y1-y0<2)return false;
+  const px=octx.getImageData(x0,y0,x1-x0,y1-y0).data;let hit=0,tot=0;
+  for(let i=0;i<px.length;i+=8){
+    const [h,s,v]=rgb2hsv(px[i],px[i+1],px[i+2]);tot++;
+    const dh=Math.min(Math.abs(h-U.h),360-Math.abs(h-U.h));
+    const ok=U.s<0.2?(s<0.3&&Math.abs(v-U.v)<0.18):(s>0.25&&v>0.15&&dh<=22);
+    if(ok)hit++;
+  }
+  return tot>0&&hit/tot>=0.35;
+}
+
+function processDetections(preds,now){
+  const dets=preds.filter(p=>p.class==='person').map(p=>({x:p.bbox[0],y:p.bbox[1],w:p.bbox[2],h:p.bbox[3]}));
+  const old=V.tracks.filter(t=>now>=t.seen-0.01&&now-t.seen<=VT.GRACE),used=new Set(),fresh=[],persons=[];
+  for(const d of dets){
+    d.cx=d.x+d.w/2;d.cy=d.y+d.h/2;
+    let best=null,bd=Infinity;
+    for(const t of old){if(used.has(t.id))continue;const dist=Math.hypot(t.cx-d.cx,t.cy-d.cy);
+      if(dist<bd&&dist<Math.max(d.w,d.h)*0.9){bd=dist;best=t}}
+    const id=best?best.id:V.nextId++;
+    if(best)used.add(id);
+    fresh.push({id,cx:d.cx,cy:d.cy,seen:now});
+    persons.push({id,fx:d.cx/off.width,fy:(d.y+d.h)/off.height,uniform:isUniform(d),x:d.x,y:d.y,w:d.w,h:d.h});
+  }
+  V.tracks=fresh.concat(old.filter(t=>!used.has(t.id)));
+  applyPersons(persons,now);
+}
+function applyPersons(persons,now){
+  W.now=now;
+  for(const t of W.tables)vUpdate(t,persons,now);
+  updateWaiting(persons,now);
+  const sIds=new Set(),gIds=new Set();
+  for(const t of W.tables){t._e.staffIds.forEach(i=>sIds.add(i));t._e.roster.forEach(i=>gIds.add(i))}
+  let gc=0,sc=0;
+  for(const p of persons){p.kind=(p.uniform||sIds.has(p.id))?'staff':gIds.has(p.id)?'guest':'other';
+    if(p.kind==='guest')gc++;if(p.kind==='staff')sc++}
+  V.persons=persons;
+  setStatus(`Watching: ${gc} ${gc===1?P.cust:P.custs} and ${sc} staff (staff are never counted as ${P.custs})`);
+}
+async function detectLoop(){
+  if(!V.on)return;
+  const playing=isFile()?(!V.video.paused&&!V.video.ended):true;
+  if(playing&&srcReady()){
+    try{octx.drawImage(V.el,0,0,off.width,off.height);
+        const preds=await V.model.detect(off,25,0.35);
+        if(V.on)processDetections(preds,clockNow())}
+    catch(e){console.warn(e)}
+  }
+  detTimer=setTimeout(detectLoop,30);
+}
+
+function label(text,x,y,col){
+  vctx.font='600 13px system-ui,sans-serif';
+  const w=vctx.measureText(text).width+12;
+  vctx.fillStyle='rgba(251,247,239,.92)';vctx.fillRect(x,y-20,w,20);
+  vctx.fillStyle=col;vctx.fillText(text,x+6,y-6);
+}
+function overlay(){
+  const cw=vcan.width,ch=vcan.height;
+  const list=V.on?W.tables.map(t=>({z:t._z,t})):V.zones.map(z=>({z,t:null}));
+  for(const {z,t} of list){
+    const col=t?COL[t.state]:'#8a5a2b',x=z.x*cw,y=z.y*ch,w=z.w*cw,h=z.h*ch;
+    vctx.fillStyle=col+'26';vctx.fillRect(x,y,w,h);
+    vctx.lineWidth=4;vctx.strokeStyle='rgba(255,255,255,.9)';vctx.strokeRect(x,y,w,h);
+    vctx.lineWidth=2;vctx.strokeStyle=col;vctx.strokeRect(x,y,w,h);
+    const txt=!t?`${P.pre}${z.id}  ${z.seats} ${P.unit}${z.seats>1?'s':''}`:t.state==='free'?`${tag(t)}  free`:
+      t.state==='seated'?`${tag(t)}  ${t.party} ${t.party===1?P.cust:P.custs}  ${mmss(W.now-t.seatedAt)}`:`${tag(t)}  needs cleaning`;
+    label(txt,x,V.kind==='demo'?y+h+20:Math.max(22,y),col);
+  }
+  if(V.wait){const z=V.wait,x=z.x*cw,y=z.y*ch;
+    vctx.setLineDash([8,5]);vctx.lineWidth=2;vctx.strokeStyle=STAFF_COL;vctx.strokeRect(x,y,z.w*cw,z.h*ch);vctx.setLineDash([]);
+    label(`${P.area}${V.on?'  '+W.waiting.n+' waiting':''}`,x,Math.max(22,y),STAFF_COL)}
+  if(V.on&&boxes){
+    for(const p of V.persons){
+      const col=p.kind==='staff'?STAFF_COL:p.kind==='guest'?GUEST_COL:'#9a8d78';
+      vctx.setLineDash(p.kind==='staff'?[6,4]:[]);
+      vctx.lineWidth=4;vctx.strokeStyle='rgba(255,255,255,.85)';vctx.strokeRect(p.x,p.y,p.w,p.h);
+      vctx.lineWidth=2;vctx.strokeStyle=col;vctx.strokeRect(p.x,p.y,p.w,p.h);
+      vctx.setLineDash([]);
+      if(p.kind!=='other')label(p.kind==='staff'?'staff (not counted)':P.cust,p.x,Math.max(22,p.y),col);
+    }
+  }
+  const d=V.drag;
+  if(d){vctx.setLineDash([6,4]);vctx.lineWidth=2;vctx.strokeStyle=V.tool==='wait'?STAFF_COL:'#8a5a2b';
+    vctx.strokeRect(Math.min(d.x0,d.x1)*cw,Math.min(d.y0,d.y1)*ch,Math.abs(d.x1-d.x0)*cw,Math.abs(d.y1-d.y0)*ch);vctx.setLineDash([])}
+}
+function vloop(){
+  if(V.kind==='demo'&&V.demo){demoFrame();overlay()}
+  else if(srcReady()&&vcan.width){
+    try{vctx.drawImage(V.el,0,0,vcan.width,vcan.height)}catch(e){}
+    overlay();
+  }
+  requestAnimationFrame(vloop);
+}
+
+function loadScript(src){return new Promise((ok,bad)=>{const s=document.createElement('script');
+  s.src=src;s.onload=ok;s.onerror=()=>bad(new Error(src));document.head.appendChild(s)})}
+async function ensureModel(){
+  if(V.model)return true;
+  setStatus('Loading the AI model (about 10 MB, needs internet the first time)...');
+  try{
+    if(!window.cocoSsd){
+      if(!window.tf)await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');
+      await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js');
+    }
+    V.model=await window.cocoSsd.load({base:'lite_mobilenet_v2'});
+    return true;
+  }catch(e){setStatus('Could not load the AI model. Check your internet connection and press Start AI again.');return false}
+}
+function buildWorld(){
+  const w=emptyWorld();w.now=clockNow();
+  w.tables=V.zones.map(z=>({id:z.id,seats:z.seats,x:40+(z.x+z.w/2)*680,y:60+(z.y+z.h/2)*250,w:56+z.seats*9,h:54,
+    state:'free',party:0,staff:0,seatedAt:null,waiterAt:null,dirtyAt:null,_z:z,_e:newE()}));
+  return w;
+}
+async function startAI(){
+  if(V.on){
+    if(isFile()){if(V.video.ended)restartAI();else if(V.video.paused)V.video.play();else V.video.pause()}
+    else stopAI();
+    return;
+  }
+  if(!V.el||!V.zones.length)return;
+  $('#vstart').disabled=true;
+  if(!await ensureModel()){syncButtons();return}
+  clearTimeout(detTimer);
+  W=buildWorld();V.tracks=[];V.persons=[];V.wdwell={};V.nextId=1;V.on=true;
+  if(isFile()){V.video.currentTime=0;V.video.play().catch(()=>{})}
+  $('#mode').textContent=isFile()?'Analysing video':'Live';$('#mode').classList.add('live');
+  renderAll();detectLoop();
+}
+function stopAI(){V.on=false;clearTimeout(detTimer);V.persons=[];$('#mode').textContent='Camera connected';$('#mode').classList.remove('live');
+  setStatus('Stopped. Press Start AI to begin again.');renderAll()}
+function restartAI(){
+  if(!V.on)return;
+  W=buildWorld();V.tracks=[];V.persons=[];V.wdwell={};V.video.currentTime=0;V.video.play();
+}
+function syncButtons(){
+  const v=V.video;
+  $('#vstart').textContent=!V.on?'Start AI':isFile()?(v.ended?'Replay':v.paused?'Resume':'Pause'):'Stop';
+  $('#vstart').disabled=!V.on&&!(V.el&&V.zones.length);
+  $('#vrestart').hidden=!(V.on&&isFile());
+}
+
+/* ===== Rendering ===== */
+function renderSrcBar(){
+  if(V.kind==='demo'){
+    $('#srcbar').innerHTML=`<button class="pill ${boxes?'on':''}" id="boxes">Show boxes</button>`;
+    $('#boxes').onclick=e=>{boxes=!boxes;e.currentTarget.classList.toggle('on',boxes);renderLegend()};return}
+  if(!V.el){$('#srcbar').innerHTML='';return}
+  $('#srcbar').innerHTML=`<button class="pill ${boxes?'on':''}" id="boxes">Show boxes</button><button class="pill" id="disc">${isFile()?'Choose another video':'Disconnect'}</button>`;
+  $('#boxes').onclick=e=>{boxes=!boxes;e.currentTarget.classList.toggle('on',boxes);renderLegend()};
+  $('#disc').onclick=()=>{stopAll();$('#mode').textContent='Not connected';setStatus('')};
+}
+function renderSource(){
+  const c=!!V.el,demo=V.kind==='demo';
+  $('#empty-camera').hidden=!(V.kind==='camera'&&!c);
+  $('#empty-file').hidden=!(isFile()&&!c);
+  $('#stage').hidden=!(c||demo);
+  $('#setup').hidden=demo;$('#democtl').hidden=!demo;
+  $('#vtitle').textContent=demo?'2D demo: animated sample, not a real camera':isFile()?'Uploaded video':'Live camera';
+  if(demo){$('#vhint').innerHTML='<span>The boxes and labels are drawn by the AI engine on top of the animated scene, exactly as on a real camera.</span>';return}
+  $('#vhint').innerHTML=c?`<span>Drag on the video to draw a box around each ${P.zone.toLowerCase()} and the area where people stand or sit.</span>`:'';
+}
+function renderSteps(){
+  const done=[!!V.el,V.zones.length>0,V.on];
+  const cur=done.indexOf(false);
+  const T=[[isFile()?'Choose your video':'Connect your camera',isFile()?'Drop the footage on the page.':'Pick a camera or paste its address.'],
+           [`Draw the ${P.zones}`,`Drag a box around each ${P.zone.toLowerCase()}.`],
+           ['Press Start AI',`${cap(P.custs)}, times and alerts then follow the video.`]];
+  $('#vsteps').innerHTML=T.map((t,i)=>`<div class="stp ${done[i]?'done':i===cur?'now':''}"><span class="num">${done[i]?'&#10003;':i+1}</span><div><b>${t[0]}</b><small>${t[1]}</small></div></div>`).join('');
+}
+function renderTablesList(){
+  $('#vtables').innerHTML=V.zones.length?V.zones.map((z,i)=>
+    `<div class="trow"><b>${P.pre}${z.id}</b><select data-i="${i}">${[1,2,3,4,5,6,7,8,10,12].map(n=>`<option ${n===z.seats?'selected':''} value="${n}">${n} ${P.unit}${n>1?'s':''}</option>`).join('')}</select><button class="x" data-d="${i}" title="Remove">&times;</button></div>`).join('')
+    :`<div class="empty">Draw a box on the video around each ${P.zone.toLowerCase()}.</div>`;
+}
+function renderOptional(){
+  $('#vswatch').hidden=$('#vnocol').hidden=!V.uniform;
+  if(V.uniform)$('#vswatch').style.background=V.uniform.hex;
+  $('#vnowait').hidden=!V.wait;
+  $('#vwait').textContent=V.wait?'Redraw waiting area':'Draw waiting area';
+}
+function renderAll(){
+  renderSource();renderSrcBar();renderSteps();renderTablesList();renderOptional();syncButtons();renderLegend();frame();
+}
+const avg=a=>a.length?mmss(a.reduce((x,y)=>x+y,0)/a.length):'--';
+function kpiHtml(list){return list.map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('')}
+function renderKpis(){
+  const c={free:0,seated:0,dirty:0};W.tables.forEach(t=>c[t.state]++);
+  const guestsNow=W.tables.reduce((n,t)=>n+(t.state==='seated'?t.party:0),0);
+  const unserved=W.tables.filter(t=>t.state==='seated'&&t.waiterAt==null).length;
+  $('#kpis').innerHTML=kpiHtml([[c.free,'Free '+P.zones],[c.seated,P.inUse],[guestsNow,cap(P.custs)+' now'],
+    P.cleaning?[c.dirty,'Need cleaning']:[W.stats.turns,P.turn],[unserved,P.attendNeed],[W.waiting.n,P.area==='Waiting hall'?'In waiting hall':'In '+P.area.toLowerCase()]]);
+}
+function chairSpots(t){
+  const top=Math.ceil(t.seats/2),bot=t.seats-top,s=[];
+  for(let i=0;i<Math.max(top,bot);i++){
+    if(i<top)s.push([t.x-t.w/2+(i+.5)*t.w/top,t.y-t.h/2-13]);
+    if(i<bot)s.push([t.x-t.w/2+(i+.5)*t.w/bot,t.y+t.h/2+13]);
+  }
+  return s;
+}
+function renderFloor(hot){
+  let o=`<defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#e6dac4" stroke-width="1"/></pattern></defs>
+  <rect width="760" height="380" rx="10" fill="#f8f2e6"/><rect width="760" height="380" rx="10" fill="url(#grid)"/>
+  <circle cx="18" cy="19" r="3.5" fill="${V.on?'#c4493d':'#c9bca3'}"/><text x="28" y="23" font-size="11" fill="#7d705f">${V.on?'LIVE':'CAM 01'}</text>
+  <text x="744" y="23" text-anchor="end" font-size="11" fill="#9a8d78">${hhmmss(W.now)}</text>`;
+  if(!W.tables.length)o+=`<text x="380" y="190" text-anchor="middle" font-size="13" fill="#9a8d78">Your ${P.zones} appear here once you press Start AI</text>`;
+  for(const t of W.tables){
+    const c=COL[t.state],x=t.x-t.w/2,y=t.y-t.h/2;
+    if(hot.has(t.id))o+=`<rect class="pulse" x="${x-7}" y="${y-7}" width="${t.w+14}" height="${t.h+14}" rx="15" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+    o+=`<rect x="${x}" y="${y}" width="${t.w}" height="${t.h}" rx="11" fill="${c}" fill-opacity=".13" stroke="${c}" stroke-width="1.8"/>`;
+    o+=`<text x="${t.x}" y="${t.y-3}" text-anchor="middle" font-weight="700" font-size="13" fill="#2d2620">T${t.id}</text>`;
+    const sub=t.state==='free'?'Free':t.state==='seated'?mmss(W.now-t.seatedAt):'Clean '+mmss(W.now-t.dirtyAt);
+    o+=`<text x="${t.x}" y="${t.y+14}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${c}">${sub}</text>`;
+    chairSpots(t).forEach(([cx,cy],i)=>{
+      const occ=t.state==='seated'&&i<t.party;
+      o+=`<circle cx="${cx}" cy="${cy}" r="${occ?7.5:4.5}" fill="${occ?'#e8a198':'#d8cbb2'}"/>`;
+    });
+    if(t.state==='seated'&&t.party>0)
+      o+=`<circle cx="${x+t.w}" cy="${y}" r="10" fill="#fffaf1" stroke="${c}" stroke-width="1.6"/><text x="${x+t.w}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#2d2620">${t.party}</text>`;
+    for(let i=0;i<Math.min(t.staff||0,2);i++){
+      const sx=t.x+t.w/2+22,sy=t.y+(i?20:0);
+      o+=`<circle cx="${sx}" cy="${sy}" r="9" fill="${STAFF_COL}"/><text x="${sx}" y="${sy+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">S</text>`;
+    }
+  }
+  if(V.wait){
+    o+=`<text x="380" y="372" text-anchor="middle" font-size="10" fill="#9a8d78">${P.area.toUpperCase()}</text>`;
+    for(let i=0;i<Math.min(W.waiting.n,12);i++)o+=`<circle cx="${315+i*12}" cy="352" r="5" fill="#b49bd3"/>`;
+  }
+  $('#floor').innerHTML=o;
+}
+function renderLegend(){
+  $('#legend').innerHTML=
+    `<span><i style="background:${COL.free}"></i>Free</span><span><i style="background:${COL.seated}"></i>${P.occL}</span>${P.cleaning?`<span><i style="background:${COL.dirty}"></i>Needs cleaning</span>`:''}`+
+    (boxes?`<span><i class="box" style="border-color:${GUEST_COL}"></i>${cap(P.cust)} (counted)</span><span><i class="box" style="border-color:${STAFF_COL};border-style:dashed"></i>Staff (never counted)</span>`:'')+
+    `<span style="margin-left:auto">Number on a ${P.zone.toLowerCase()} = ${P.custs} counted</span>`;
+}
+function renderTCards(){
+  if(!W.tables.length){$('#tcards').innerHTML='<div class="empty">Press Start AI to see every ${P.zone.toLowerCase()} here with its ${P.custs} and timers.</div>';return}
+  $('#tcards').innerHTML=W.tables.map(t=>{
+    let chip,body;
+    if(t.state==='free'){chip='Free';body=`<div class="big sm">${P.idle}</div>`}
+    else if(t.state==='seated'){
+      const el=W.now-t.seatedAt,waiting=t.waiterAt==null,late=waiting&&el>=waiterAlert();
+      chip=P.occL;
+      body=`<div class="big">${t.party}<small> ${t.party===1?P.cust:P.custs} ${P.seatVerb}</small></div>
+        <div class="meta"><span>${P.sat}</span><b>${hhmm(t.seatedAt)}</b></div>
+        <div class="meta"><span>Here for</span><b>${mmss(el)}</b></div>
+        <div class="meta"><span>${cap(P.staff)}</span>${waiting?`<b class="${late?'bad':'warnc'}">waiting ${mmss(el)}</b>`:`<b class="okc">came after ${mmss(t.waiterAt-t.seatedAt)}</b>`}</div>
+        ${t.staff?`<div class="meta"><span>Staff present</span><b>${t.staff}</b></div>`:''}`;
+    }else{
+      chip='Needs cleaning';
+      body=`<div class="big sm">${P.leftSub}</div><div class="meta"><span>Left</span><b>${mmss(W.now-t.dirtyAt)} ago</b></div>${t.staff?`<div class="meta"><span>Staff present</span><b>${t.staff}</b></div>`:''}`;
+    }
+    return `<div class="tc ${t.state}"><div class="th"><b>${tag(t)} <small style="color:var(--mute);font-weight:400">${t.seats} ${P.unit}${t.seats>1?'s':''}</small></b><span class="chip">${chip}</span></div>${body}</div>`}).join('');
+}
+function renderAlerts(alerts){
+  $('#acount').textContent=alerts.length?alerts.length+' active':'';
+  $('#alerts').innerHTML=alerts.length?alerts.map(a=>{
+    const acked=W.acks.has(a.key);
+    const msg=a.type==='waiter'?`No ${P.staff} for ${mmss(a.age)}`:`Not cleaned for ${mmss(a.age)}`;
+    return `<div class="item ${a.type}"><div><b>${tag(a.t)}</b> &middot; ${msg}<small>${a.type==='waiter'?P.attendSub:P.cleanSub}</small></div>
+      ${acked?'<small>Staff notified</small>':`<button class="btn" data-k="${a.key}">Notify staff</button>`}</div>`}).join(''):
+    `<div class="empty">${W.tables.length?`All ${P.zones} are being served on time.`:'No alerts yet.'}</div>`;
+}
+function renderQueue(){
+  const w=W.waiting;
+  $('#qcount').textContent=V.wait&&w.n?w.n+' waiting':'';
+  if(!V.wait){$('#queue').innerHTML=`<div class="empty">Optional: draw a ${P.area.toLowerCase()} on the video to track ${P.areaWho} waiting.</div>`;return}
+  if(!V.on||!w.n){$('#queue').innerHTML=`<div class="empty">Nobody is waiting.</div>`;return}
+  const freeNow=W.tables.filter(t=>t.state==='free');
+  let hint;
+  if(freeNow.length)hint=`Free now: ${freeNow.map(tag).join(', ')}`;
+  else{const c=[...W.tables].sort((a,b)=>etaFree(a)-etaFree(b))[0];hint=c?`${tag(c)} should free first, in about ${Math.ceil(etaFree(c)/60)} min (estimate)`:''}
+  $('#queue').innerHTML=`<div class="item q"><div><b>${w.n} ${w.n===1?'person':'people'} waiting</b><small>longest wait ${mmss(w.longest)}</small><small>${hint}</small></div></div>`;
+}
+function renderLog(){
+  $('#log').innerHTML=W.log.slice(0,40).map(l=>`<div class="${l.kind}"><time>${hhmm(l.t)}</time><span>${l.msg}</span></div>`).join('')||'<div class="empty">Nothing yet.</div>';
+}
+function frame(){
+  if(V.on)W.now=clockNow();
+  const alerts=computeAlerts(),hot=new Set(alerts.map(a=>a.t.id));
+  $('#clock').textContent=hhmmss(V.on?W.now:Date.now()/1000);
+  if(V.kind==='demo'&&V.demo)renderDemoCtl();
+  renderFloor(hot);renderKpis();renderTCards();renderAlerts(alerts);renderQueue();renderLog();
+}
+
+/* ===== Analytics (real data from what the AI saw) ===== */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function loadSample(){
+  const R=rng(7),MULT=[.7,.72,.8,.92,1.25,1.55,1.3],ev=[];
+  const d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-((d0.getDay()+6)%7)-7);
+  DAYS.forEach((d,i)=>{for(let h=11;h<=22;h++){
+    const n=Math.round(MULT[i]*(28*g(h,13,1.1)+48*g(h,20,1.5)+6)*(.88+.24*R()));
+    ev.push([Math.round(d0.getTime()/1000+i*86400+h*3600+1800),n])}});
+  store.set('ts-events',ev);store.set('ts-sample',true);
+}
+function renderAnalytics(){
+  const S=W.stats,total=Object.values(S.arr).reduce((a,b)=>a+b,0);
+  const peakH=Object.entries(S.arr).sort((a,b)=>b[1]-a[1])[0];
+  $('#kpis2').innerHTML=kpiHtml([[total,cap(P.custs)+' counted'],[S.turns,P.turn],[avg(S.resp),'Avg '+P.staff+' response'],
+    [avg(S.dine),'Avg '+P.dwellL.toLowerCase()],[avg(S.waits),'Avg wait in '+P.area.toLowerCase()],[peakH?peakH[0]+':00':'--','Busiest hour']]);
+  const keys=Object.keys(S.arr).map(Number),lo=Math.min(11,...keys),hi=Math.max(22,...keys);
+  const hrs=[];for(let h=lo;h<=hi;h++)hrs.push(h);
+  const vals=hrs.map(h=>S.arr[h]||0),m=Math.max(10,...vals),cur=hr(),bw=Math.min(32,520/hrs.length-6),step=bw+6;
+  $('#chart').innerHTML='<svg viewBox="0 0 560 160" width="100%">'+hrs.map((h,i)=>{
+    const bh=vals[i]/m*105,x=12+i*step;
+    return `<rect x="${x}" y="${125-bh}" width="${bw}" height="${Math.max(bh,2)}" rx="4" fill="${h===cur&&V.on?'#8a5a2b':'#d9c6a3'}"/>
+    <text x="${x+bw/2}" y="144" text-anchor="middle" font-size="10" fill="#7d705f">${h}h</text>
+    <text x="${x+bw/2}" y="${120-bh}" text-anchor="middle" font-size="10" fill="#5b5042">${vals[i]||''}</text>`}).join('')+'</svg>';
+  const ev=store.get('ts-events',[]);
+  $('#heatsub').textContent=store.get('ts-sample',false)?'sample data (not real)':ev.length?'saved on this computer':'';
+  if(!ev.length){
+    $('#heat').innerHTML=`<div class="empty">No data saved yet. Every time ${P.custs} arrive at a ${P.zone.toLowerCase()}, TableSense records it here. Run a video or camera, or press "Load sample week" to see how this will look.</div>`;
+    $('#staff').innerHTML='<div class="empty">Appears once there is data.</div>';
+  }else{
+    const hs=ev.map(e=>new Date(e[0]*1000).getHours()),l2=Math.min(11,...hs),h2=Math.max(22,...hs),H=[];
+    for(let h=l2;h<=h2;h++)H.push(h);
+    const G=DAYS.map(()=>H.map(()=>0));
+    for(const [t,n] of ev){const d=new Date(t*1000);G[(d.getDay()+6)%7][d.getHours()-l2]+=n}
+    const mx=Math.max(1,...G.flat());
+    $('#heat').innerHTML='<table class="heat"><tr><th></th>'+H.map(x=>`<th>${x}</th>`).join('')+'</tr>'+DAYS.map((d,i)=>
+      `<tr><th>${d}</th>`+G[i].map(v=>`<td title="${d}: ${v} ${P.custs}" style="background:rgba(138,90,43,${(.07+.93*v/mx).toFixed(2)});color:${v/mx>.5?'#fffaf1':'#5b5042'}">${v||''}</td>`).join('')+'</tr>').join('')+'</table>';
+    const peaks=[];DAYS.forEach((d,i)=>H.forEach((hh,j)=>{if(G[i][j])peaks.push({d,h:hh,v:G[i][j]})}));
+    peaks.sort((a,b)=>b.v-a.v);
+    $('#staff').innerHTML=peaks.slice(0,4).map(p=>`<div class="item"><div><b>${p.d} ${p.h}:00</b><small>${p.v} ${P.custs} per hour</small></div><b>${Math.max(2,Math.ceil(p.v/P.ratio))} ${P.staffs}</b></div>`).join('')||'<div class="empty">Not enough data yet.</div>';
+  }
+  $('#sessions').innerHTML=W.sessions.length?`<table class="plain"><tr><th>${P.zone}</th><th>${cap(P.custs)}</th><th>${P.sat.replace(' at','')}</th><th>${cap(P.staff)} came after</th><th>${P.dwellL}</th></tr>`+
+    W.sessions.slice(0,15).map(s=>`<tr><td>${P.pre}${s.id}</td><td>${s.n}</td><td>${hhmm(s.seatedAt)}</td><td>${s.resp==null?'never':mmss(s.resp)}</td><td>${mmss(s.dur)}</td></tr>`).join('')+'</table>'
+    :`<div class="empty">Finished ${P.zone.toLowerCase()} sessions will be listed here.</div>`;
+}
+
+/* ===== Wiring ===== */
+function showView(v){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+  $('#view-monitor').hidden=v==='analytics';$('#view-analytics').hidden=v!=='analytics';
+  if(v==='analytics'){renderAnalytics();return}
+  if(V.kind!==v){
+    stopAll();V.kind=v;
+    $('#mode').textContent='Not connected';setStatus('');
+    if(v==='demo')startDemo();else renderAll();
+  }
+  if(v==='file')renderDemo();
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showView(b.dataset.v));
+$('#camkind').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;
+  document.querySelectorAll('#camkind button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#cam-device').hidden=b.dataset.k!=='device';$('#cam-ip').hidden=b.dataset.k!=='ip'};
+$('#camgo').onclick=connectDevice;
+$('#ipgo').onclick=connectIP;
+$('#ipurl').onkeydown=e=>{if(e.key==='Enter')connectIP()};
+$('#vdrop').onclick=()=>$('#vfile').click();
+$('#vfile').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''};
+window.addEventListener('dragover',e=>{e.preventDefault();$('#vdrop').classList.add('over')});
+window.addEventListener('dragleave',()=>$('#vdrop').classList.remove('over'));
+window.addEventListener('drop',e=>{e.preventDefault();$('#vdrop').classList.remove('over');
+  const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f){showView('file');loadFile(f)}});
+$('#vtables').onchange=e=>{const s=e.target.closest('select');if(!s)return;V.zones[+s.dataset.i].seats=+s.value;saveCfg()};
+$('#vtables').onclick=e=>{const b=e.target.closest('[data-d]');if(!b||V.on)return;
+  V.zones.splice(+b.dataset.d,1);V.zones.forEach((z,i)=>z.id=i+1);saveCfg();renderAll()};
+$('#vclear').onclick=()=>{if(V.on)return;V.zones=[];saveCfg();renderAll()};
+$('#vwait').onclick=()=>{if(V.on)return;setTool(V.tool==='wait'?'draw':'wait');if(V.tool==='wait')setStatus(`Drag a box where ${P.areaWho} wait.`)};
+$('#vnowait').onclick=()=>{V.wait=null;saveCfg();renderAll()};
+$('#vpickcol').onclick=()=>{setTool(V.tool==='pick'?'draw':'pick');if(V.tool==='pick')setStatus(`Now click a ${P.staff}'s clothing in the video.`)};
+$('#vnocol').onclick=()=>{V.uniform=null;saveCfg();renderAll()};
+$('#vstart').onclick=startAI;
+$('#vrestart').onclick=restartAI;
+function applyProfile(){
+  const lz=P.zone.toLowerCase();
+  $('#h_cards').textContent=P.zones.charAt(0).toUpperCase()+P.zones.slice(1)+' right now';
+  $('#h_cards_sub').textContent=`${P.custs}, time here, waiting for ${P.staff==='staff member'?'staff':'a '+P.staff}`;
+  $('#h_tables').textContent=cap(P.zones);
+  $('#h_wait').textContent=P.area;$('#vwait').textContent=V.wait?'Redraw '+P.area.toLowerCase():'Draw '+P.area.toLowerCase();
+  $('#n_wait').textContent=`A box where ${P.areaWho} wait. Shows how many are waiting and for how long.`;
+  $('#t_pick').textContent=`Pick colour from ${/^[aeiou]/.test(P.staff)?'an':'a'} ${P.staff}`;
+  $('#n_uni').textContent=`Click the button, then click a ${P.staff}'s clothing in the video. Anyone in that colour is never counted as a ${P.cust}.`;
+  $('#l_waiter').textContent=`No ${P.staff} after`;
+  $('#l_clean').textContent=`${P.zone} not cleaned after`;
+  $('#row_clean').hidden=!P.cleaning;
+  $('#h_queue').textContent=P.area;
+  $('#h_perhour').textContent=`${cap(P.custs)} per hour`;
+  $('#h_sessions').textContent=`${P.zone} sessions`;
+  $('#n_ratio').textContent=`Assumes 1 ${P.staff} per ~${P.ratio} ${P.custs} per hour, minimum 2.`;
+  $('#r_waiter').value=RULES.waiter;$('#r_clean').value=RULES.clean;
+  $('#venue').value=P.id;
+  document.title=`TableSense AI | ${P.name} | Team Cheesecake`;
+}
+$('#venue').innerHTML=Object.values(PROFILES).map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+$('#venue').onchange=e=>{
+  const np=PROFILES[e.target.value];if(!np)return;
+  if(V.on&&V.kind!=='demo'){e.target.value=P.id;setStatus('Press Stop / refresh before changing the venue type.');return}
+  P=np;store.set('ts-venue',P.id);RULES=rulesFor(P);applyProfile();renderAll();
+};
+applyProfile();
+
+/* ===== 2D DEMO: an animated cafe scene that runs through the same engine as a real camera ===== */
+const VT_REAL=Object.assign({},VT);
+const VT_DEMO={SEAT:3,LEAVE:5,WAITER:2,CLEAN_P:3,CLEAN_A:2,SAT_NOCLEAN:60,JOIN:6,LATE:60,SMOOTH:.6,GRACE:1.5,QUEUE:3};
+const DEMO_RULES={waiter:12,clean:20};   // seconds, shortened so the whole story fits in about a minute and a half
+
+function buildDemo(){
+  const GS=.11,SS=.15,DOOR=[.05,.97],AISLE=.485,LANE=.27;
+  const cols=[.42,.62,.82],rows=[.27,.70];
+  const ctr=zi=>[cols[zi%3],rows[Math.floor(zi/3)]];
+  const zones=[0,1,2,3,4,5].map(zi=>{const c=ctr(zi);return{id:zi+1,seats:4,x:c[0]-.065,y:c[1]-.11,w:.13,h:.22}});
+  const wait={x:.02,y:.30,w:.20,h:.45};
+  const SD=[[-.025,-.045],[.025,-.045],[-.025,.095],[.025,.095]];
+  const seat=(zi,k)=>{const c=ctr(zi);return[c[0]+SD[k][0],c[1]+SD[k][1]]};
+  const sideOf=zi=>{const c=ctr(zi);return[c[0]+.08,c[1]]};
+  const insideOf=zi=>{const c=ctr(zi);return[c[0],c[1]+.06]};
+  const QS=[[.07,.45],[.14,.45],[.07,.56],[.14,.56],[.10,.67]];
+  const WST=[.14,.19],CST=[.21,.19];
+  const Path=(t0,start)=>{const kf=[[t0,start[0],start[1]]];let t=t0,cur=start;const o={kf,
+    get t(){return t},get at(){return cur},
+    go(p,sp){const d=Math.hypot(p[0]-cur[0],p[1]-cur[1]);t+=d/sp;kf.push([t,p[0],p[1]]);cur=p;return o},
+    wait(s){t+=s;kf.push([t,cur[0],cur[1]]);return o},
+    until(tt){if(tt>t)o.wait(tt-t);return o}};return o};
+  const viaTo=(p,to)=>{
+    const cur=p.at;
+    if(cur[0]<.25){p.go([LANE,cur[1]],SS).go([LANE,AISLE],SS)}else p.go([cur[0],AISLE],SS);
+    if(to[0]<.25){p.go([LANE,AISLE],SS).go([LANE,to[1]],SS).go(to,SS)}
+    else{p.go([to[0],AISLE],SS).go(to,SS)}
+  };
+  const looks=i=>({shirt:['#4f7cac','#c0643a','#5f9e6e','#b8860b','#a05a7a','#3d8c8c','#7a6a4f','#8e5b3a'][i%8],
+    skin:['#f1c9a5','#d9a47c','#b57c58','#8d5a3b'][i%4],hair:['#2b1d14','#4a2f1d','#1a1a1a','#8a6a3a'][(i*3)%4]});
+  const agents=[],info={};let nextId=1;
+  function party(name,n,t0,zi,dwell,q){
+    let sat=0,leave=Infinity,arrive=Infinity;
+    for(let m=0;m<n;m++){
+      const id=nextId++,p=Path(t0+m*.9,DOOR);
+      if(q){p.go(QS[q.spots[m]],GS);arrive=Math.min(arrive,p.t);p.until(q.until+m*.4);p.go([LANE,AISLE],GS)}
+      else p.go([LANE,DOOR[1]],GS).go([LANE,AISLE],GS);
+      const st=seat(zi,m);p.go([st[0],AISLE],GS).go(st,GS);
+      const s=p.t;sat=Math.max(sat,s);let l=Infinity;
+      if(dwell){p.wait(dwell);l=p.t;p.go([st[0],AISLE],GS).go([LANE,AISLE],GS).go([LANE,DOOR[1]],GS).go(DOOR,GS);leave=Math.min(leave,l)}
+      agents.push({id,kf:p.kf,staff:false,role:'guest',stay:!dwell,look:looks(id),sit:[s,l]});
+    }
+    info[name]={sat,leave,arrive};
+  }
+  party('A',2,1,0,40);                                   // T1, leaves
+  party('B',1,4,1,24);                                   // T2, waiter comes late -> alert
+  party('C',3,7,3,30);                                   // T4, leaves, cleaned late -> alert
+  party('E',2,14,2,null,{spots:[0,1],until:31});         // waits, then T3
+  party('F',3,22,5,null,{spots:[2,3,4],until:48});       // waits longer, then T6
+
+  const wp=Path(0,WST),arrive={};
+  const visits=[{zi:0,at:info.A.sat-3,k:'A'},{zi:3,at:info.C.sat-3,k:'C'},{zi:1,at:info.B.sat+16,k:'B'},
+                {zi:2,at:info.E.sat-3,k:'E'},{zi:5,at:info.F.sat-3,k:'F'}].sort((a,b)=>a.at-b.at);
+  for(const v of visits){wp.until(v.at);viaTo(wp,sideOf(v.zi));arrive[v.k]=wp.t;wp.wait(5)}
+  viaTo(wp,WST);
+  agents.push({id:nextId++,kf:wp.kf,staff:true,role:'waiter',stay:true,look:{shirt:'#7b5ea7',skin:'#d9a47c',hair:'#1a1a1a'}});
+
+  const cp=Path(0,CST),wipes=[];
+  const tasks=[{zi:0,at:info.A.leave+3},{zi:1,at:info.B.leave+3},{zi:3,at:info.C.leave+24}].sort((a,b)=>a.at-b.at);
+  for(const k of tasks){cp.until(k.at);viaTo(cp,insideOf(k.zi));const w0=cp.t;cp.wait(7);wipes.push({t0:w0,t1:cp.t,zi:k.zi})}
+  viaTo(cp,CST);
+  agents.push({id:nextId++,kf:cp.kf,staff:true,role:'cleaner',stay:true,look:{shirt:'#5d4580',skin:'#b57c58',hair:'#2b1d14'}});
+
+  const end=Math.max(wp.t,cp.t)+6;
+  const zl=i=>P.pre+(i+1),lz=()=>P.zone.toLowerCase();
+  const wipe=zi=>wipes.find(w=>w.zi===zi);
+  const cues=[
+    [0,()=>`Quiet floor. Every ${lz()} is green (free). Staff wear violet and are never counted as ${P.custs}.`],
+    [info.A.sat+3,()=>`A party of 2 sits at ${zl(0)}. A timer starts and the card counts the ${P.custs}.`],
+    [info.B.sat+3,()=>`One ${P.cust} sits at ${zl(1)}. The ${P.staff} is busy elsewhere, so nobody comes yet.`],
+    [info.B.sat+14,()=>`${zl(1)} has waited ${DEMO_RULES.waiter} seconds with no ${P.staff}: an alert appears. Press Notify staff.`],
+    [arrive.B+3,()=>`The ${P.staff} reaches ${zl(1)}. The wait time is saved for analytics.`],
+    [info.E.arrive+4,()=>`${cap(P.custs)} wait in the ${P.area.toLowerCase()}. The page counts them and shows the longest wait.`],
+    [info.A.leave+8,()=>`${cap(P.custs)} left ${zl(0)}.`+(P.cleaning?' It turns amber until it is cleaned.':'')],
+    [wipe(0).t1+8,()=>P.cleaning?`${zl(0)} is cleaned and turns green again.`:`${zl(0)} is free again for the next ${P.cust}.`],
+    [info.C.leave+22,()=>P.cleaning?`Nobody cleans ${zl(3)} within ${DEMO_RULES.clean} seconds: a cleaning alert appears.`:`${cap(P.custs)} left ${zl(3)}. It is free again.`],
+    [end-4,()=>`Demo complete. Open Analytics for the numbers, or press Replay.`]
+  ].sort((a,b)=>a[0]-b[0]);
+  return{agents,zones,wait,wipes,cues,end,info,arrive};
+}
+function agentPos(a,T){
+  const k=a.kf;if(T<k[0][0])return null;
+  const L=k[k.length-1];
+  if(T>=L[0])return a.stay?{x:L[1],y:L[2],moving:false}:null;
+  let i=0;while(i<k.length-2&&k[i+1][0]<=T)i++;
+  const A=k[i],B=k[i+1],f=(T-A[0])/((B[0]-A[0])||1);
+  return{x:A[1]+(B[1]-A[1])*f,y:A[2]+(B[2]-A[2])*f,moving:A[1]!==B[1]||A[2]!==B[2]};
+}
+function startDemo(){
+  const S=buildDemo();
+  V.demo=Object.assign(S,{T:0,playing:true,last:null,stepped:false,t0:Date.now()/1000});
+  Object.assign(VT,VT_DEMO);
+  V.zones=S.zones;V.wait=S.wait;V.uniform=null;V.key=null;V.el=null;V.persons=[];V.wdwell={};V.tracks=[];
+  vcan.width=off.width=960;vcan.height=540;off.height=540;
+  W=buildWorld();V.on=true;
+  $('#mode').textContent='2D demo';$('#mode').classList.add('live');
+  renderAll();
+}
+function renderDemoCtl(){
+  const D=V.demo;if(!D)return;
+  const cue=D.cues.filter(c=>c[0]<=D.T).pop();
+  $('#demoNarr').textContent=cue?cue[1]():'';
+  $('#demoTime').textContent=`${mmss(D.T)} / ${mmss(D.end)}`;
+  $('#demoBar').style.width=(100*D.T/D.end).toFixed(1)+'%';
+  const done=D.T>=D.end;
+  $('#dPlay').textContent=done?'Replay':D.playing?'Pause':'Resume';
+  $('#mode').textContent=done?'Demo finished':D.playing?'2D demo':'Paused';
+}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function drawPerson(c,a,q,T,sitting){
+  const x=q.x*960,y=q.y*540,sw=q.moving?Math.sin(T*10+a.id*1.7):0,bob=q.moving?Math.abs(sw)*-2:0,L=a.look,lift=sitting?14:0;
+  c.fillStyle='rgba(0,0,0,.16)';c.beginPath();c.ellipse(x,y+1,14,4.5,0,0,7);c.fill();
+  if(!sitting){c.fillStyle='#3a3128';c.fillRect(x-8,y-22+(sw>0?-1:0),6,22);c.fillRect(x+2,y-22+(sw<0?-1:0),6,22)}
+  rrect(c,x-13,y-50+lift+bob,26,sitting?26:30,7);c.fillStyle=L.shirt;c.fill();
+  if(a.staff){c.fillStyle='#f6efe3';c.fillRect(x-9,y-34+lift+bob,18,sitting?10:14)}
+  c.strokeStyle=L.shirt;c.lineWidth=5;c.lineCap='round';
+  c.beginPath();c.moveTo(x-13,y-44+lift+bob);c.lineTo(x-16,y-30+lift+bob+sw*3);
+  c.moveTo(x+13,y-44+lift+bob);c.lineTo(x+16,y-30+lift+bob-sw*3);c.stroke();
+  c.fillStyle=L.skin;c.beginPath();c.arc(x,y-58+lift+bob,9,0,7);c.fill();
+  c.fillStyle=L.hair;c.beginPath();c.arc(x,y-60+lift+bob,9,Math.PI,2*Math.PI);c.fill();
+  if(a.role==='waiter'&&q.moving){c.fillStyle='#e6d3ad';c.strokeStyle='#a88346';c.lineWidth=1;c.beginPath();c.ellipse(x+21,y-36+bob,11,3.5,0,0,7);c.fill();c.stroke();
+    c.fillStyle='#fff';c.beginPath();c.arc(x+18,y-41+bob,3,0,7);c.fill()}
+}
+function drawScene(D){
+  const c=vctx,CW=960,CH=540,T=D.T;
+  c.fillStyle='#eadcc4';c.fillRect(0,0,CW,CH);
+  c.strokeStyle='rgba(138,90,43,.10)';c.lineWidth=1;
+  for(let x=0;x<=CW;x+=48){c.beginPath();c.moveTo(x,0);c.lineTo(x,CH);c.stroke()}
+  for(let y=0;y<=CH;y+=48){c.beginPath();c.moveTo(0,y);c.lineTo(CW,y);c.stroke()}
+  c.fillStyle='#d6c19a';c.fillRect(0,0,CW,8);
+  c.font='600 12px system-ui,sans-serif';c.textAlign='left';
+  rrect(c,.03*CW,.02*CH,.21*CW,.085*CH,8);c.fillStyle='#8a5a2b';c.fill();
+  c.fillStyle='#fbf7ef';c.fillText('COUNTER',.03*CW+12,.02*CH+.0425*CH+4);
+  rrect(c,.17*CW,.03*CH,.05*CW,.04*CH,4);c.fillStyle='#3b2b1d';c.fill();
+  rrect(c,.02*CW,.30*CH,.20*CW,.45*CH,14);c.fillStyle='rgba(123,94,167,.07)';c.fill();
+  rrect(c,.025*CW,.33*CH,.022*CW,.39*CH,8);c.fillStyle='#a58bc4';c.fill();
+  c.fillStyle='#b99a68';c.fillRect(0,.93*CH,.10*CW,.07*CH);
+  c.fillStyle='#fbf7ef';c.fillText('ENTRANCE',8,.93*CH+.035*CH+4);
+  for(const [px,py] of [[.97,.05],[.97,.95],[.30,.52]]){c.fillStyle='#8a6a3a';c.beginPath();c.arc(px*CW,py*CH,9,0,7);c.fill();c.fillStyle='#6d9a62';c.beginPath();c.arc(px*CW,py*CH-6,13,0,7);c.fill()}
+  const cols=[.42,.62,.82],rows=[.27,.70],spots=[[-16,-8],[16,-8],[-16,10],[16,10]];
+  const wipeNow=D.wipes.find(w=>T>=w.t0+1&&T<=w.t1-.5);
+  for(let zi=0;zi<6;zi++){
+    const cx=cols[zi%3]*CW,cy=rows[Math.floor(zi/3)]*CH,tb=W.tables[zi],st=tb?tb.state:'free';
+    for(const [dx,dy] of [[-24,-34],[24,-34],[-24,38],[24,38]]){c.fillStyle='#b99765';c.beginPath();c.arc(cx+dx,cy+dy,9,0,7);c.fill()}
+    c.fillStyle='rgba(0,0,0,.10)';rrect(c,cx-32,cy-20,67,46,9);c.fill();
+    rrect(c,cx-34,cy-23,67,46,9);c.fillStyle='#cfae78';c.fill();c.strokeStyle='#a88346';c.lineWidth=2;c.stroke();
+    if(st==='seated')for(let k=0;k<Math.min(4,tb.party);k++){const [dx,dy]=spots[k];
+      c.fillStyle='#fffaf1';c.beginPath();c.arc(cx+dx,cy+dy,6,0,7);c.fill();c.fillStyle='#6b4a2b';c.beginPath();c.arc(cx+dx+1,cy+dy,3,0,7);c.fill()}
+    if(st==='dirty')for(let k=0;k<4;k++){const [dx,dy]=spots[k];
+      c.fillStyle='#d9c3a0';c.beginPath();c.arc(cx+dx,cy+dy,5,0,7);c.fill();c.fillStyle='#5b4030';c.beginPath();c.arc(cx+dx+2,cy+dy+1,2.5,0,7);c.fill()}
+    if(wipeNow&&wipeNow.zi===zi){const o=Math.sin(T*9)*14;c.fillStyle='#fff';c.strokeStyle='#9a8d78';c.lineWidth=1;rrect(c,cx-8+o,cy-6,18,12,3);c.fill();c.stroke()}
+  }
+  const list=[];
+  for(const a of D.agents){const q=agentPos(a,T);if(q)list.push([a,q])}
+  list.sort((p,q)=>p[1].y-q[1].y);
+  for(const [a,q] of list){
+    const sitting=!a.staff&&a.sit&&T>=a.sit[0]&&T<a.sit[1]&&!q.moving;
+    drawPerson(c,a,q,T,sitting);
+  }
+}
+function demoFrame(){
+  const D=V.demo,nowMs=performance.now();
+  const dt=D.last==null?0:Math.min(.25,(nowMs-D.last)/1000);D.last=nowMs;
+  const adv=D.playing?dt:0;
+  if(adv>0){D.T=Math.min(D.end,D.T+adv);if(D.T>=D.end)D.playing=false}
+  if(adv>0||!D.stepped){
+    const persons=[];
+    for(const a of D.agents){const q=agentPos(a,D.T);if(!q)continue;
+      persons.push({id:a.id,fx:q.x,fy:q.y,uniform:a.staff,x:q.x*960-17,y:q.y*540-64,w:34,h:64})}
+    applyPersons(persons,clockNow());D.stepped=true;
+  }
+  drawScene(D);
+}
+$('#dPlay').onclick=()=>{const D=V.demo;if(!D)return;if(D.T>=D.end){startDemo();return}D.playing=!D.playing;D.last=null;renderDemoCtl()};
+$('#dRestart').onclick=()=>startDemo();
+
+/* ===== Demo section: save a video once (stored in this browser), play it in one click ===== */
+const DB={
+  open(){return new Promise((ok,bad)=>{try{const r=indexedDB.open('ts-demo',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)}catch(e){bad(e)}})},
+  async get(){const d=await this.open();return new Promise((ok,bad)=>{const q=d.transaction('v').objectStore('v').get('demo');
+    q.onsuccess=()=>ok(q.result||null);q.onerror=()=>bad(q.error)})},
+  async put(v){const d=await this.open();return new Promise((ok,bad)=>{const t=d.transaction('v','readwrite');
+    t.objectStore('v').put(v,'demo');t.oncomplete=()=>ok();t.onerror=t.onabort=()=>bad(t.error)})},
+  async del(){const d=await this.open();return new Promise((ok,bad)=>{const t=d.transaction('v','readwrite');
+    t.objectStore('v').delete('demo');t.oncomplete=()=>ok();t.onerror=()=>bad(t.error)})}
+};
+async function renderDemo(){
+  let d=null,err=false;
+  try{d=await DB.get()}catch(e){err=true}
+  $('#demoState').innerHTML=err?'Saving a video is not available in this browser. You can still use the Uploaded video tab.':
+    d?`Saved demo video: <b>${d.name}</b> (${(d.blob.size/1048576).toFixed(1)} MB)`:'No demo video saved yet. Choose the video you will present with.';
+  $('#demoPlay').disabled=!d;$('#demoDel').hidden=!d;
+  $('#demoRules').textContent=`Current rules for ${P.name}: no ${P.staff} after ${fmtMin(RULES.waiter)} min`+(P.cleaning?`, not cleaned after ${fmtMin(RULES.clean)} min.`:'.');
+}
+$('#demoPick').onclick=()=>$('#demoFile').click();
+$('#demoFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{await DB.put({name:f.name,type:f.type||'video/mp4',blob:f})}
+  catch(err){$('#demoState').textContent='Could not save this video in the browser (it may be too large). You can still use it from the Uploaded video tab.'}
+  showView('file');V.autostart=true;loadFile(f);
+};
+$('#demoPlay').onclick=async()=>{
+  try{const d=await DB.get();if(!d)return;
+    showView('file');V.autostart=true;loadFile(new File([d.blob],d.name,{type:d.type}))}
+  catch(err){$('#demoState').textContent='Could not read the saved video.'}
+};
+$('#demoDel').onclick=async()=>{try{await DB.del()}catch(e){}renderDemo()};
+$('#demoShort').onclick=()=>{RULES.waiter=0.5;RULES.clean=0.5;ALLR[P.id]=RULES;store.set('ts-rules2',ALLR);applyProfile();renderDemo()};
+$('#demoNormal').onclick=()=>{delete ALLR[P.id];store.set('ts-rules2',ALLR);RULES=rulesFor(P);applyProfile();renderDemo()};
+for(const [id,k] of [['r_waiter','waiter'],['r_clean','clean']])
+  $('#'+id).onchange=e=>{const v=parseFloat(e.target.value);if(v>0){RULES[k]=v;ALLR[P.id]=RULES;store.set('ts-rules2',ALLR)}else e.target.value=RULES[k]};
+$('#alerts').onclick=e=>{const b=e.target.closest('[data-k]');if(b)notify(b.dataset.k)};
+$('#sample').onclick=()=>{loadSample();renderAnalytics()};
+$('#cleardata').onclick=()=>{store.del('ts-events');store.del('ts-sample');renderAnalytics()};
+
+(function(){const d=new Date();d.setSeconds(0,0);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$('#t0').value=d.toISOString().slice(0,16)})();
+renderAll();
+renderDemo();
+requestAnimationFrame(vloop);
+setInterval(()=>{frame();if(!$('#view-analytics').hidden)renderAnalytics()},250);
+</script>
+</body>
+</html>
